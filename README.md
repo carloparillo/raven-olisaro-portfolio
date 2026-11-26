@@ -20,25 +20,23 @@ Static GitHub Pages package for **The Trace Archive**, designed as a coherent ph
 - Archive
 - Grammar / Direction
 - About the Archive
+- Prints & licensing (enquiry form)
 - Leave a trace
 
 ## Deployment
 
 1. Upload all files to the root of the GitHub repository used for GitHub Pages.
-2. Make sure GitHub Pages is pointing to the correct branch/root.
-3. If the repository URL changes, update these values in `index.html`, `manifest.json`, `robots.txt` and `sitemap.xml`:
-   - canonical URL
-   - Open Graph URL/image paths
-   - sitemap URL
-   - start_url / scope
+2. Make sure GitHub Pages is pointing to the correct branch/root. The custom domain is set by `CNAME` (`ravenolisaro.com`).
+3. Canonical URL, Open Graph URL/image, JSON-LD, `sitemap.xml` and `robots.txt` use `https://ravenolisaro.com/`; `manifest.json` uses `start_url` and `scope` `/`. If the domain changes, update these values in `index.html`, `manifest.json`, `robots.txt` and `sitemap.xml`.
+4. Gallery: 35 works in `assets/images/` (numbering 01–38; 07, 11 and 18 are not used), each with a `-thumb.jpg`. Icons are in `assets/icons/`; only `favicon.ico` is kept at the root.
 
 ## Form endpoint
 
-The contact form is configured to submit to:
+Both forms (Leave a trace, Prints & licensing) are configured to submit to:
 
 `https://formspree.io/f/xkoeezdv`
 
-If you change the form endpoint in the future, update the `action` attribute of the form in `index.html`.
+If you change the form endpoint in the future, update the `action` attribute of both forms in `index.html`.
 
 ## Cookie consent and analytics update
 
@@ -63,7 +61,6 @@ Added a new image to the archive:
 Previous latest update preserved:
 
 - `37-small-departure.jpg` — **Small Departure** — Human Traces
-- New source file: `fiat500_final_pole_removed.jpg`
 - Caption: A quiet passage through a rural edge.
 
 ## Spatial archive version
@@ -92,3 +89,11 @@ Changes:
 - kept filters, lightbox, cookie consent, analytics-after-consent and Formspree form
 - kept mobile layout clean and single-column
 - kept reduced-motion support and footer motion control
+
+## Maintenance update (2026-11-26)
+
+- domain metadata aligned to `https://ravenolisaro.com/` (canonical, Open Graph, Twitter, JSON-LD, sitemap, robots, manifest)
+- personal email removed from the page and from JSON-LD; contact goes through the forms
+- new **Prints & licensing** section and nav link
+- lightbox: focus moves to the close button on open, returns to the trigger on close, Tab is kept inside the dialog
+- removed 58 unreferenced duplicate JPGs and misnamed icon copies from the repository root
