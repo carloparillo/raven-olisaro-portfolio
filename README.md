@@ -103,3 +103,12 @@ Changes:
 - archive count set to 19; intro, sequence, filter and category texts rewritten to match the new set
 - the two secondary images that pointed to removed works (project direction panel, sequence card) now use `38-arc-light` and `13-blue-fog`
 - JSON-LD image list updated to the first ten images of the new sequence
+
+## Curatorial revision v5 (2026-11-27)
+
+- eight new works scoring 7.5 or above added and ranked among the existing ones: `48-violet-wall`, `49-frame-in-the-fog`, `50-closed-line`, `51-road-to-the-light`, `52-oval-stair`, `53-tower-through-the-alley`, `54-snorkel-room`, `55-glass-wolf` (2048 px on the long edge, thumbnails up to 900 px, sRGB, metadata stripped)
+- cover unchanged: `39-crescent-hour.jpg` still ranks first
+- archive count set to 27; filter, category and sequence texts adjusted
+- JSON-LD image list updated to the first ten images of the new sequence
+- no file removed in this revision
+
