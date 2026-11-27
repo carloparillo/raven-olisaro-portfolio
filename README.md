@@ -28,7 +28,7 @@ Static GitHub Pages package for **The Trace Archive**, designed as a coherent ph
 1. Upload all files to the root of the GitHub repository used for GitHub Pages.
 2. Make sure GitHub Pages is pointing to the correct branch/root. The custom domain is set by `CNAME` (`ravenolisaro.com`).
 3. Canonical URL, Open Graph URL/image, JSON-LD, `sitemap.xml` and `robots.txt` use `https://ravenolisaro.com/`; `manifest.json` uses `start_url` and `scope` `/`. If the domain changes, update these values in `index.html`, `manifest.json`, `robots.txt` and `sitemap.xml`.
-4. Gallery: 35 works in `assets/images/` (numbering 01–38; 07, 11 and 18 are not used), each with a `-thumb.jpg`. Icons are in `assets/icons/`; only `favicon.ico` is kept at the root.
+4. Gallery: 33 works in `assets/images/` (numbering 01–38; 07, 11, 18, 21 and 37 are not used), each with a `-thumb.jpg`. Icons are in `assets/icons/`; only `favicon.ico` is kept at the root.
 
 ## Form endpoint
 
@@ -50,18 +50,6 @@ Included:
 - footer link: `Cookie settings`
 - Google Analytics ID: `G-D6DJ2FY8TM`
 - IP anonymization enabled in the GA config
-
-## Latest archive update
-
-Added a new image to the archive:
-
-- `38-arc-light.jpg` — **Arc Light** — Ritual Spaces
-- Caption: A corridor shaped by shadow and patient light.
-
-Previous latest update preserved:
-
-- `37-small-departure.jpg` — **Small Departure** — Human Traces
-- Caption: A quiet passage through a rural edge.
 
 ## Spatial archive version
 
@@ -97,3 +85,11 @@ Changes:
 - new **Prints & licensing** section and nav link
 - lightbox: focus moves to the close button on open, returns to the trigger on close, Tab is kept inside the dialog
 - removed 58 unreferenced duplicate JPGs and misnamed icon copies from the repository root
+
+## Curatorial revision (2026-11-27)
+
+- gallery re-ordered by editorial evaluation (composition, light, moment, technique, coherence): strongest images first
+- cover (hero, Open Graph, Twitter) changed to `01-threshold-green.jpg`
+- removed the two weakest images: `37-small-departure` and `21-venus` (files and thumbnails)
+- archive count corrected to 33 (it previously read 38); intro, sequence and filter texts rewritten to match the new order
+- JSON-LD image list updated to the first ten images of the sequence
