@@ -93,3 +93,13 @@ Changes:
 - removed the two weakest images: `37-small-departure` and `21-venus` (files and thumbnails)
 - archive count corrected to 33 (it previously read 38); intro, sequence and filter texts rewritten to match the new order
 - JSON-LD image list updated to the first ten images of the sequence
+
+## Curatorial revision v4 (2026-11-27)
+
+- selection threshold applied to the whole archive: only works scoring 7.5 or above on the editorial evaluation remain (10 existing works kept, 9 new works added, 19 in total)
+- new cover (hero, Open Graph, Twitter): `39-crescent-hour.jpg`
+- new works: `39-crescent-hour`, `40-two-lakes`, `41-the-reader`, `42-wet-square`, `43-stone-frame`, `44-stepping-stones`, `45-clearing`, `46-steam-and-shadows`, `47-enclosure` (2048 px on the long edge, thumbnails up to 900 px, metadata stripped)
+- removed 23 works below the threshold (files and thumbnails): 02, 03, 04, 05, 08, 09, 12, 14, 15, 16, 17, 19, 20, 22, 25, 26, 29, 30, 31, 32, 33, 34, 36
+- archive count set to 19; intro, sequence, filter and category texts rewritten to match the new set
+- the two secondary images that pointed to removed works (project direction panel, sequence card) now use `38-arc-light` and `13-blue-fog`
+- JSON-LD image list updated to the first ten images of the new sequence
