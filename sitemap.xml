@@ -1,9 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ravenolisaro.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/39-crescent-hour.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/01-threshold-green.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/38-arc-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/24-child-threshold.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/40-two-lakes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/48-violet-wall.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/49-frame-in-the-fog.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/50-closed-line.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/23-urban-void.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/27-glass-threshold.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/41-the-reader.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/51-road-to-the-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/42-wet-square.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/43-stone-frame.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/06-green-silence.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/52-oval-stair.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/53-tower-through-the-alley.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/44-stepping-stones.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/28-hands-at-work.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/54-snorkel-room.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/45-clearing.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/13-blue-fog.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/35-all-pedestrians.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/46-steam-and-shadows.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/10-salar-cactus.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/55-glass-wolf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ravenolisaro.com/assets/images/47-enclosure.jpg</image:loc></image:image>
   </url>
 </urlset>

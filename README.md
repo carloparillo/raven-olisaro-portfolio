@@ -5,7 +5,7 @@ Static GitHub Pages package for **The Trace Archive**, designed as a coherent ph
 ## Main refinements in this package
 
 - stronger curatorial positioning in the hero and archive introduction
-- dedicated **Project Grammar** section to make the photographic direction explicit
+- dedicated **Project Grammar** section to make the photographic direction explicit (merged with the Grammar / Direction section in v6)
 - more editorial archive sequencing
 - filter descriptions for each category
 - more precise **About the Archive** section
@@ -111,4 +111,69 @@ Changes:
 - archive count set to 27; filter, category and sequence texts adjusted
 - JSON-LD image list updated to the first ten images of the new sequence
 - no file removed in this revision
+
+## Curatorial revision v6 (2026-11-28)
+
+- no work added, removed or re-ranked: 27 works, same order, cover unchanged (`39-crescent-hour.jpg`); image files are the ones received in v5
+- lightbox: previous/next buttons, left/right arrow keys, swipe, `NN / NN` counter that follows the active filter and the ranking, `aria-modal`, background made inert while open, neighbour preloading
+- filters: `aria-pressed` state, dynamic counter ("27 selected works" / "7 of 27 works"), shareable state in the URL (`?category=places`)
+- removed the dead "spatial" depth code (scroll listener and CSS layers overridden by `!important`); gallery CSS consolidated in one block without `!important`; the wall layout is visually unchanged
+- hero image: explicit width/height, `fetchpriority="high"`, `decoding="async"`
+- metadata: `og:image:width/height/type`, `og:site_name`, `twitter:image:alt`, `color-scheme`
+- contrast: `--dim` raised from `#7a7468` (about 4.1:1) to `#8f897c` (at least 4.8:1 on the page backgrounds)
+- skip link, focus outlines on links, `scroll-margin-top` for the fixed header, reduced-motion respects smooth scroll
+- both forms carry a short privacy note (Formspree); wording to be validated by the owner
+- reading note above the wall rewritten (the previous "spatial reading" text was stale)
+- `sitemap.xml`: `lastmod` 2026-11-28 and the 27 full-size images listed
+- icons: `apple-touch-icon.png` and the other icons are in `assets/icons/`; a copy of `favicon.ico` and of the logo stays in the root
+- not changed on purpose: cookie banner and consent logic, Google Analytics ID, Formspree endpoint, CNAME, JSON-LD (first ten images), cookie rejection after acceptance does not unload an already-loaded GA (open item)
+
+## Curatorial revision v6 (2026-11-28)
+
+- no work added, removed or re-ranked: 27 works, same order, cover unchanged (`39-crescent-hour.jpg`); image files are the ones received in v5
+- lightbox: previous/next buttons, left/right arrow keys, swipe, `NN / NN` counter that follows the active filter and the ranking, `aria-modal`, background made inert while open, neighbour preloading
+- filters: `aria-pressed` state, dynamic counter ("27 selected works" / "7 of 27 works"), shareable state in the URL (`?category=places`)
+- removed the dead "spatial" depth code (scroll listener and CSS layers overridden by `!important`); gallery CSS consolidated in one block without `!important`; the wall layout is visually unchanged
+- hero image: explicit width/height, `fetchpriority="high"`, `decoding="async"`
+- metadata: `og:image:width/height/type`, `og:site_name`, `twitter:image:alt`, `color-scheme`
+- contrast: `--dim` raised from `#7a7468` (about 4.1:1) to `#8f897c` (at least 4.8:1 on the page backgrounds)
+- skip link, focus outlines on links, `scroll-margin-top` for the fixed header, reduced-motion respects smooth scroll
+- both forms carry a short privacy note (Formspree); wording to be validated by the owner
+- reading note above the wall rewritten (the previous "spatial reading" text was stale)
+- `sitemap.xml`: `lastmod` 2026-11-28 and the 27 full-size images listed
+- icons: `apple-touch-icon.png` and the other icons are in `assets/icons/`; a copy of `favicon.ico` and of the logo stays in the root
+- not changed on purpose: cookie banner and consent logic, Google Analytics ID, Formspree endpoint, CNAME, JSON-LD (first ten images), cookie rejection after acceptance does not unload an already-loaded GA (open item)
+
+## Curatorial revision v6 (2026-11-28)
+
+- no work added, removed or re-ranked: 27 works, same order, cover unchanged (`39-crescent-hour.jpg`); image files are the ones received in v5
+- lightbox: previous/next buttons, left/right arrow keys, swipe, `NN / NN` counter that follows the active filter and the ranking, `aria-modal`, background made inert while open, neighbour preloading
+- filters: `aria-pressed` state, dynamic counter ("27 selected works" / "7 of 27 works"), shareable state in the URL (`?category=places`)
+- removed the dead "spatial" depth code (scroll listener and CSS layers overridden by `!important`); gallery CSS consolidated in one block without `!important`; the wall layout is visually unchanged
+- hero image: explicit width/height, `fetchpriority="high"`, `decoding="async"`
+- metadata: `og:image:width/height/type`, `og:site_name`, `twitter:image:alt`, `color-scheme`
+- contrast: `--dim` raised from `#7a7468` (about 4.1:1) to `#8f897c` (at least 4.8:1 on the page backgrounds)
+- skip link, focus outlines on links, `scroll-margin-top` for the fixed header, reduced-motion respects smooth scroll
+- both forms carry a short privacy note (Formspree); wording to be validated by the owner
+- reading note above the wall rewritten (the previous "spatial reading" text was stale)
+- `sitemap.xml`: `lastmod` 2026-11-28 and the 27 full-size images listed
+- icons: `apple-touch-icon.png` and the other icons are in `assets/icons/`; a copy of `favicon.ico` and of the logo stays in the root
+- not changed on purpose: cookie banner and consent logic, Google Analytics ID, Formspree endpoint, CNAME, JSON-LD (first ten images), cookie rejection after acceptance does not unload an already-loaded GA (open item)
+
+## Curatorial revision v6 (2026-11-28)
+
+- no work added, removed or re-ranked: 27 works, same order, cover unchanged (`39-crescent-hour.jpg`); image files are the ones received in v5
+- lightbox: previous/next buttons, left/right arrow keys, swipe, `NN / NN` counter that follows the active filter and the ranking, `aria-modal`, background made inert while open, neighbour preloading
+- filters: `aria-pressed` state, dynamic counter ("27 selected works" / "7 of 27 works"), shareable state in the URL (`?category=places`)
+- removed the dead "spatial" depth code (scroll listener and CSS layers overridden by `!important`); gallery CSS consolidated in one block without `!important`; the wall layout is visually unchanged
+- hero image: explicit width/height, `fetchpriority="high"`, `decoding="async"`
+- metadata: `og:image:width/height/type`, `og:site_name`, `twitter:image:alt`, `color-scheme`
+- contrast: `--dim` raised from `#7a7468` (about 4.1:1) to `#8f897c` (at least 4.8:1 on the page backgrounds)
+- skip link, focus outlines on links, `scroll-margin-top` for the fixed header, reduced-motion respects smooth scroll
+- both forms carry a short privacy note (Formspree); wording to be validated by the owner
+- the two redundant grammar sections are merged into one ("Project grammar", after the archive): the four text-only cards are removed, their ideas live on in the direction text, the sequence cards and the hero notes; the archive now follows the hero directly
+- reading note above the wall rewritten (the previous "spatial reading" text was stale)
+- `sitemap.xml`: `lastmod` 2026-11-28 and the 27 full-size images listed
+- icons: `apple-touch-icon.png` and the other icons are in `assets/icons/`; a copy of `favicon.ico` and of the logo stays in the root
+- not changed on purpose: cookie banner and consent logic, Google Analytics ID, Formspree endpoint, CNAME, JSON-LD (first ten images), cookie rejection after acceptance does not unload an already-loaded GA (open item)
 

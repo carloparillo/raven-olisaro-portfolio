@@ -9,6 +9,7 @@
   <meta name="author" content="Raven Olisaro">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
   <!-- Google Analytics is loaded only after cookie consent. -->
   <link rel="canonical" href="https://ravenolisaro.com/">
 
@@ -18,11 +19,16 @@
   <meta property="og:url" content="https://ravenolisaro.com/">
   <meta property="og:image" content="https://ravenolisaro.com/assets/images/39-crescent-hour.jpg">
   <meta property="og:image:alt" content="Crescent Hour by Raven Olisaro">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="2048">
+  <meta property="og:site_name" content="The Trace Archive">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Raven Olisaro — The Trace Archive">
   <meta name="twitter:description" content="A photographic project and evolving archive of thresholds, ritual spaces, human traces, urban voids and atmospheric landscapes.">
   <meta name="twitter:image" content="https://ravenolisaro.com/assets/images/39-crescent-hour.jpg">
+  <meta name="twitter:image:alt" content="Crescent Hour by Raven Olisaro">
 
   <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
@@ -86,7 +92,7 @@
       --bg-3: #1d1d1b;
       --text: #efeee9;
       --muted: #b5b0a3;
-      --dim: #7a7468;
+      --dim: #8f897c;
       --line: rgba(239, 238, 233, .14);
       --line-strong: rgba(239, 238, 233, .28);
       --accent: #d8b35f;
@@ -95,7 +101,8 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    section[id] { scroll-margin-top: 72px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -276,41 +283,6 @@
       letter-spacing: -0.06em;
     }
 
-    .grammar-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .grammar-card {
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.03);
-      padding: 22px 20px 20px;
-    }
-
-    .grammar-card span {
-      display: block;
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .grammar-card h3 {
-      margin: 0 0 10px;
-      font-size: 22px;
-      letter-spacing: -.04em;
-      line-height: 1.05;
-    }
-
-    .grammar-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.62;
-    }
-
     .archive-meta {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -372,26 +344,12 @@
       max-width: 720px;
     }
 
-    .gallery {
-      columns: 4 260px;
-      column-gap: 14px;
-    }
-
     .work {
       position: relative;
       break-inside: avoid;
-      margin: 0 0 14px;
       border: 1px solid var(--line);
       background: var(--bg-2);
       overflow: hidden;
-      transition: transform .25s ease, border-color .25s ease;
-    }
-
-    .work.is-hidden { display: none; }
-
-    .work:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255,255,255,.22);
     }
 
     .image-button {
@@ -409,13 +367,6 @@
       width: 100%;
       height: auto;
       filter: contrast(1.04) saturate(.9);
-      transform: scale(1);
-      transition: transform .5s ease, filter .5s ease;
-    }
-
-    .work:hover .image-button img {
-      transform: scale(1.022);
-      filter: contrast(1.08) saturate(.98);
     }
 
     figcaption {
@@ -800,7 +751,7 @@
 
     .lightbox-image-wrap {
       max-width: 95vw;
-      max-height: 84vh;
+      max-height: 76vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -808,7 +759,7 @@
 
     .lightbox img {
       max-width: 95vw;
-      max-height: 84vh;
+      max-height: 76vh;
       object-fit: contain;
       box-shadow: 0 20px 80px rgba(0,0,0,.45);
     }
@@ -854,7 +805,6 @@
     }
 
     @media (max-width: 1100px) {
-      .grammar-grid,
       .sequence-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -890,15 +840,9 @@
       }
 
       .hero-notes,
-      .grammar-grid,
       .sequence-grid {
         grid-template-columns: 1fr;
       }
-
-      .gallery {
-        columns: 1;
-      }
-
 
       .cookie-banner {
         grid-template-columns: 1fr;
@@ -916,15 +860,46 @@
         padding: 72px 0 70px;
       }
     }
-  
-    /* Spatial Archive layer: restrained 2.5D treatment. */
+
+    /* Skip link and keyboard focus */
+    .skip-link {
+      position: fixed;
+      left: 14px;
+      top: -64px;
+      z-index: 200;
+      padding: 10px 14px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: top .15s ease;
+    }
+
+    .skip-link:focus { top: 14px; }
+
+    .image-button:focus-visible {
+      outline: 1px solid rgba(255,255,255,.5);
+      outline-offset: 4px;
+    }
+
+    .nav a:focus-visible,
+    .logo-brand:focus-visible,
+    .contact-details a:focus-visible,
+    .cookie-settings:focus-visible,
+    .spatial-toggle:focus-visible {
+      outline: 1px solid rgba(255,255,255,.5);
+      outline-offset: 4px;
+    }
+
+    /* Reading note above the wall */
     .spatial-note {
       display: grid;
-      grid-template-columns: minmax(130px, .28fr) minmax(0, 1fr);
+      grid-template-columns: minmax(120px, .24fr) minmax(0, 1fr);
       gap: 18px;
       align-items: start;
       max-width: 920px;
-      margin: 0 0 18px;
+      margin: 0 0 22px;
       padding: 16px 0 0;
       border-top: 1px solid var(--line);
     }
@@ -944,63 +919,6 @@
       max-width: 720px;
     }
 
-    .gallery {
-      columns: initial;
-      column-gap: 0;
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: clamp(14px, 1.75vw, 28px);
-      perspective: 1800px;
-      perspective-origin: 50% 26%;
-      transform-style: preserve-3d;
-      padding-top: 18px;
-      isolation: isolate;
-    }
-
-    .work {
-      grid-column: span 4;
-      margin: 0;
-      transform-style: preserve-3d;
-      transform:
-        translate3d(0, var(--spatial-y, 0px), var(--spatial-z, 0px))
-        rotateX(var(--spatial-rx, 0deg))
-        rotateY(var(--spatial-ry, 0deg));
-      transition:
-        transform .45s cubic-bezier(.2,.65,.2,1),
-        opacity .22s ease,
-        border-color .25s ease,
-        filter .25s ease;
-      will-change: transform;
-      backface-visibility: hidden;
-      box-shadow: 0 18px 54px rgba(0,0,0,.16);
-    }
-
-    .work:hover {
-      transform:
-        translate3d(0, calc(var(--spatial-y, 0px) - 4px), calc(var(--spatial-z, 0px) + 34px))
-        rotateX(var(--spatial-rx, 0deg))
-        rotateY(var(--spatial-ry, 0deg));
-      z-index: 5;
-    }
-
-    .work.is-hidden {
-      display: none;
-    }
-
-    .work:nth-child(8n+1) { grid-column: span 5; --spatial-z: 18px; --spatial-ry: -1.8deg; }
-    .work:nth-child(8n+2) { grid-column: span 3; --spatial-z: -34px; --spatial-ry: 1.4deg; }
-    .work:nth-child(8n+3) { grid-column: span 4; --spatial-z: 48px; --spatial-ry: .6deg; }
-    .work:nth-child(8n+4) { grid-column: span 4; --spatial-z: -18px; --spatial-ry: -1.2deg; }
-    .work:nth-child(8n+5) { grid-column: span 5; --spatial-z: 28px; --spatial-ry: 1.7deg; }
-    .work:nth-child(8n+6) { grid-column: span 3; --spatial-z: -42px; --spatial-ry: -1.1deg; }
-    .work:nth-child(8n+7) { grid-column: span 4; --spatial-z: 10px; --spatial-ry: 1deg; }
-    .work:nth-child(8n+8) { grid-column: span 4; --spatial-z: -26px; --spatial-ry: -.6deg; }
-
-    .image-button:focus-visible {
-      outline: 1px solid rgba(255,255,255,.5);
-      outline-offset: 4px;
-    }
-
     .spatial-toggle {
       display: inline-flex;
       align-items: center;
@@ -1016,159 +934,44 @@
       padding: 0;
     }
 
-    .spatial-toggle:hover,
-    .spatial-toggle:focus-visible {
-      color: var(--text);
-      outline: none;
-    }
+    .spatial-toggle:hover { color: var(--text); }
 
-    body.spatial-reduced .work {
-      transform: none !important;
-    }
-
-    body.spatial-reduced .work:hover {
-      transform: translateY(-2px) !important;
-    }
-
-    @media (max-width: 1180px) {
-      .gallery {
-        grid-template-columns: repeat(8, minmax(0, 1fr));
-      }
-
-      .work,
-      .work:nth-child(n) {
-        grid-column: span 4;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .spatial-note {
-        grid-template-columns: 1fr;
-        gap: 7px;
-      }
-
-      .gallery {
-        display: grid;
-        grid-template-columns: 1fr;
-        perspective: none;
-      }
-
-      .work,
-      .work:nth-child(n) {
-        grid-column: span 1;
-        transform: none !important;
-        box-shadow: none;
-      }
-
-      .work:hover {
-        transform: translateY(-2px) !important;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .gallery {
-        perspective: none;
-      }
-
-      .work,
-      .work:hover,
-      .work:nth-child(n) {
-        transform: none !important;
-        transition: opacity .2s ease, border-color .2s ease;
-      }
-
-      .image-button img,
-      .work:hover .image-button img {
-        transform: none !important;
-      }
-    }
-
-  
-    /* Spatial refinement override.
-       Replaces the experimental floating-panel effect with a controlled
-       gallery-wall layout: no overlap, no aggressive perspective, no broken rhythm. */
-
+    /* Gallery wall: CSS columns are the no-JS fallback; JS replaces them with a
+       rank-ordered masonry (.is-masonry) that keeps the DOM order = ranking. */
     .gallery {
-      columns: 3 300px !important;
-      column-gap: clamp(16px, 2vw, 26px) !important;
-      display: block !important;
-      perspective: none !important;
-      transform-style: flat !important;
-      padding-top: 22px !important;
-      isolation: auto !important;
+      columns: 3 300px;
+      column-gap: clamp(16px, 2vw, 26px);
+      padding-top: 22px;
     }
 
-    .work,
-    .work:nth-child(n) {
-      display: inline-block !important;
-      width: 100% !important;
-      grid-column: auto !important;
-      break-inside: avoid !important;
-      margin: 0 0 clamp(16px, 2vw, 26px) !important;
-      transform: none !important;
-      box-shadow: 0 14px 38px rgba(0,0,0,.18) !important;
-      transition:
-        transform .28s ease,
-        border-color .25s ease,
-        opacity .25s ease,
-        filter .25s ease !important;
+    .work {
+      display: inline-block;
+      width: 100%;
+      margin: 0 0 clamp(16px, 2vw, 26px);
+      box-shadow: 0 14px 38px rgba(0,0,0,.18);
+      transition: transform .28s ease, border-color .25s ease, opacity .25s ease;
     }
 
     .work:hover {
-      transform: translateY(-3px) !important;
-      z-index: auto !important;
-      border-color: rgba(255,255,255,.28) !important;
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,.28);
     }
 
-    .work.is-hidden {
-      display: none !important;
-    }
+    .work.is-hidden { display: none; }
 
     .work .image-button img {
-      transform: none !important;
-      transition: filter .35s ease, opacity .35s ease !important;
+      transition: filter .35s ease, opacity .35s ease;
     }
 
     .work:hover .image-button img {
-      transform: none !important;
-      filter: contrast(1.06) saturate(.96) !important;
+      filter: contrast(1.06) saturate(.96);
     }
 
-    .spatial-note {
-      grid-template-columns: minmax(120px, .24fr) minmax(0, 1fr);
-      margin-bottom: 22px;
-    }
-
-    body.spatial-reduced .work,
-    body.spatial-reduced .work:hover {
-      transform: none !important;
-      box-shadow: none !important;
-    }
-
-    @media (max-width: 980px) {
-      .gallery {
-        columns: 2 280px !important;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .gallery {
-        columns: 1 !important;
-      }
-
-      .work,
-      .work:nth-child(n) {
-        display: block !important;
-        margin-bottom: 18px !important;
-      }
-    }
-
-    /* Rank-ordered masonry: JS places each work in the shortest column, keeping DOM (rank) order. */
     .gallery.is-masonry {
-      columns: auto !important;
-      display: flex !important;
-      align-items: flex-start !important;
-      gap: clamp(16px, 2vw, 26px) !important;
+      columns: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(16px, 2vw, 26px);
     }
 
     .gallery-col {
@@ -1176,18 +979,102 @@
       min-width: 0;
     }
 
-    .gallery-col .work,
-    .gallery-col .work:nth-child(n) {
-      display: block !important;
+    .gallery-col .work { display: block; }
+    .gallery-col .work.is-hidden { display: none; }
+
+    body.spatial-reduced .work,
+    body.spatial-reduced .work:hover {
+      transform: none;
+      box-shadow: none;
     }
 
-    .gallery-col .work.is-hidden {
-      display: none !important;
+    @media (max-width: 980px) {
+      .gallery { columns: 2 280px; }
+    }
+
+    @media (max-width: 760px) {
+      .spatial-note {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gallery { columns: 1; }
+      .work { display: block; margin-bottom: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .work,
+      .work:hover {
+        transform: none;
+        transition: opacity .2s ease, border-color .2s ease;
+      }
+    }
+
+    /* Forms: privacy note */
+    .form-note {
+      margin: 0;
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.55;
+      max-width: 520px;
+    }
+
+    /* Lightbox navigation */
+    .lightbox-close:hover,
+    .lightbox-close:focus-visible,
+    .lightbox-nav:hover,
+    .lightbox-nav:focus-visible {
+      background: rgba(255,255,255,.18);
+      border-color: rgba(255,255,255,.5);
+      outline: none;
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      z-index: 2;
+      transform: translateY(-50%);
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0 0 4px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-nav[hidden] { display: none; }
+    .lightbox-prev { left: 18px; }
+    .lightbox-next { right: 18px; }
+
+    .lightbox-counter {
+      margin-top: 10px;
+      color: var(--dim);
+      font-size: 11px;
+      letter-spacing: .14em;
+    }
+
+    @media (max-width: 760px) {
+      .lightbox { padding: 14px; }
+      .lightbox-nav { top: auto; bottom: 18px; transform: none; }
+      .lightbox-prev { left: 18px; }
+      .lightbox-next { right: 18px; }
+      .lightbox-caption { padding-bottom: 54px; }
     }
 
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#archive">Skip to the archive</a>
   <header class="site-header">
     <a class="logo-brand" href="#top" aria-label="Raven Olisaro home">
       <img src="assets/images/raven-olisaro-logo-negative.png" alt="Raven Olisaro">
@@ -1218,40 +1105,11 @@
       </div>
     </div>
     <div class="hero-image">
-      <img src="assets/images/39-crescent-hour.jpg" alt="Silhouette of a bare tree on a dark ridge under a deep blue sky with a crescent moon and city lights on the horizon" loading="eager">
+      <img src="assets/images/39-crescent-hour.jpg" alt="Silhouette of a bare tree on a dark ridge under a deep blue sky with a crescent moon and city lights on the horizon" width="1536" height="2048" loading="eager" fetchpriority="high" decoding="async">
     </div>
   </section>
 
   <main>
-    <section class="section" id="project-grammar">
-      <div class="section-header">
-        <h2 class="section-label">Project grammar</h2>
-        <p>A stronger project emerges when the archive follows a recognisable grammar: atmosphere, threshold, trace, ritual and silence.</p>
-      </div>
-      <div class="grammar-grid">
-        <article class="grammar-card">
-          <span>01</span>
-          <h3>Atmosphere over event</h3>
-          <p>The archive privileges emotional weather, suspended time and afterimage. Documentary value is secondary to resonance.</p>
-        </article>
-        <article class="grammar-card">
-          <span>02</span>
-          <h3>Thresholds and edges</h3>
-          <p>Doors, passages, windows, margins and crossings recur as visual structures. They mark the point where image becomes memory.</p>
-        </article>
-        <article class="grammar-card">
-          <span>03</span>
-          <h3>Human traces</h3>
-          <p>Presence is often indirect: a gesture, a silhouette, work in progress, a figure observed from distance, a room still holding someone.</p>
-        </article>
-        <article class="grammar-card">
-          <span>04</span>
-          <h3>Sequence as meaning</h3>
-          <p>The archive is ordered by strength and rhythm, not chronology. The strongest images open the sequence and echo one another across categories and locations.</p>
-        </article>
-      </div>
-    </section>
-
     <section class="section" id="archive">
       <div class="section-header">
         <h2 class="section-label">The Trace Archive</h2>
@@ -1260,22 +1118,22 @@
 
       <div class="archive-meta">
         <div class="archive-note">The sequence is ordered by curatorial strength: dusk, thresholds, colour fields and fog open the wall, human traces and urban silence follow, and the quieter recurrences close it.</div>
-        <div class="archive-count">27 selected works</div>
+        <div class="archive-count" id="archive-count" aria-live="polite">27 selected works</div>
       </div>
 
-      <div class="filters" aria-label="Archive filters">
-        <button type="button" class="active" data-filter="all">All</button>
-        <button type="button" data-filter="Places">Places</button>
-        <button type="button" data-filter="Human Traces">Human Traces</button>
-        <button type="button" data-filter="Ritual Spaces">Ritual Spaces</button>
-        <button type="button" data-filter="Atmospheres">Atmospheres</button>
-        <button type="button" data-filter="Urban Voids">Urban Voids</button>
+      <div class="filters" role="group" aria-label="Archive filters">
+        <button type="button" class="active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="Places" aria-pressed="false">Places</button>
+        <button type="button" data-filter="Human Traces" aria-pressed="false">Human Traces</button>
+        <button type="button" data-filter="Ritual Spaces" aria-pressed="false">Ritual Spaces</button>
+        <button type="button" data-filter="Atmospheres" aria-pressed="false">Atmospheres</button>
+        <button type="button" data-filter="Urban Voids" aria-pressed="false">Urban Voids</button>
       </div>
 
       
-      <div class="spatial-note" aria-label="Spatial archive note">
-        <span>Spatial reading</span>
-        <p>The archive keeps a stable wall layout. Depth is now limited to subtle interaction, so the photographs remain the focus.</p>
+      <div class="spatial-note">
+        <span>Reading the wall</span>
+        <p>Works are ordered by curatorial strength. Select an image to view it larger; arrow keys, the on-screen arrows or a swipe move through the sequence.</p>
       </div>
 
       <p class="filter-description" id="filter-description">Twenty-seven works arranged as a controlled visual wall. The sequence opens with dusk and thresholds, moves through colour, fog and figures, and closes on quieter recurrences of place and memory.</p>
@@ -1473,6 +1331,11 @@
     </section>
 
     <section class="section" id="grammar">
+      <div class="section-header">
+        <h2 class="section-label">Project grammar</h2>
+        <p>A stronger project emerges when the archive follows a recognisable grammar: atmosphere, threshold, trace, ritual and silence.</p>
+      </div>
+
       <div class="direction-layout">
         <div class="direction-copy">
           <blockquote>Thresholds. Ritual spaces. Human traces. Landscapes as memory.</blockquote>
@@ -1559,6 +1422,7 @@
           </label>
           <input class="honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
           <input type="hidden" name="_subject" value="Prints &amp; licensing enquiry - The Trace Archive">
+          <p class="form-note">Your details are sent through Formspree and used only to reply to your message.</p>
           <button type="submit">Send enquiry</button>
           <p class="form-status" aria-live="polite"></p>
         </form>
@@ -1587,6 +1451,7 @@
           </label>
           <input class="honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
           <input type="hidden" name="_subject" value="New trace from The Trace Archive">
+          <p class="form-note">Your details are sent through Formspree and used only to reply to your message.</p>
           <button type="submit">Send trace</button>
           <p class="form-status" aria-live="polite"></p>
         </form>
@@ -1611,8 +1476,10 @@
     <span>The Trace Archive</span>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
     <button class="lightbox-close" type="button" aria-label="Close image preview">×</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous work">‹</button>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next work">›</button>
     <div class="lightbox-panel">
       <div class="lightbox-image-wrap">
         <img src="" alt="">
@@ -1621,6 +1488,7 @@
         <strong></strong>
         <span></span>
         <div class="lightbox-note"></div>
+        <div class="lightbox-counter" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -1714,45 +1582,8 @@
           const nextValue = !document.body.classList.contains("spatial-reduced");
           localStorage.setItem(SPATIAL_KEY, String(nextValue));
           setSpatialReduced(nextValue);
-          updateSpatialDepth();
         });
       }
-
-      const updateSpatialDepth = () => {
-        const spatialWorks = document.querySelectorAll(".work:not(.is-hidden)");
-        if (document.body.classList.contains("spatial-reduced") || reduceMotionQuery.matches) {
-          spatialWorks.forEach((work) => {
-            work.style.setProperty("--spatial-y", "0px");
-            work.style.setProperty("--spatial-rx", "0deg");
-          });
-          return;
-        }
-
-        const viewportHeight = window.innerHeight || 1;
-        spatialWorks.forEach((work, index) => {
-          const rect = work.getBoundingClientRect();
-          const center = rect.top + rect.height / 2;
-          const progress = (center - viewportHeight / 2) / viewportHeight;
-          const clamped = Math.max(-1, Math.min(1, progress));
-          work.style.setProperty("--spatial-y", `${(clamped * -4).toFixed(2)}px`);
-          work.style.setProperty("--spatial-rx", `${(clamped * 0.35).toFixed(2)}deg`);
-          work.style.setProperty("--spatial-order", index);
-        });
-      };
-
-      let spatialTicking = false;
-      const requestSpatialUpdate = () => {
-        if (!spatialTicking) {
-          window.requestAnimationFrame(() => {
-            updateSpatialDepth();
-            spatialTicking = false;
-          });
-          spatialTicking = true;
-        }
-      };
-
-      window.addEventListener("scroll", requestSpatialUpdate, { passive: true });
-      window.addEventListener("resize", requestSpatialUpdate);
 
       const gallery = document.querySelector(".gallery");
       const allWorks = Array.from(gallery.querySelectorAll(".work"));
@@ -1807,52 +1638,107 @@
       };
 
       const filterButtons = document.querySelectorAll("[data-filter]");
-      const works = document.querySelectorAll(".work");
       const filterDescriptionEl = document.getElementById("filter-description");
+      const archiveCountEl = document.getElementById("archive-count");
+      const totalWorks = allWorks.length;
+      const slugOf = (value) => value.toLowerCase().replace(/\s+/g, "-");
+
+      const applyFilter = (filter, updateUrl) => {
+        let visible = 0;
+
+        filterButtons.forEach((btn) => {
+          const on = btn.dataset.filter === filter;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+
+        allWorks.forEach((work) => {
+          const show = filter === "all" || work.dataset.category === filter;
+          work.classList.toggle("is-hidden", !show);
+          if (show) visible += 1;
+        });
+
+        layoutGallery(true);
+
+        if (filterDescriptionEl) {
+          filterDescriptionEl.textContent = filterDescriptions[filter] || filterDescriptions.all;
+        }
+
+        if (archiveCountEl) {
+          archiveCountEl.textContent = filter === "all"
+            ? totalWorks + " selected works"
+            : visible + " of " + totalWorks + " works";
+        }
+
+        if (updateUrl) {
+          try {
+            const url = new URL(window.location.href);
+            if (filter === "all") {
+              url.searchParams.delete("category");
+            } else {
+              url.searchParams.set("category", slugOf(filter));
+            }
+            history.replaceState(null, "", url);
+          } catch (error) { /* URL state is optional */ }
+        }
+      };
 
       filterButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const filter = button.dataset.filter;
-
-          filterButtons.forEach((btn) => btn.classList.remove("active"));
-          button.classList.add("active");
-
-          works.forEach((work) => {
-            const show = filter === "all" || work.dataset.category === filter;
-            work.classList.toggle("is-hidden", !show);
-          });
-
-          layoutGallery(true);
-
-          if (filterDescriptionEl) {
-            filterDescriptionEl.textContent = filterDescriptions[filter] || filterDescriptions.all;
-          }
-
-          requestSpatialUpdate();
-        });
+        button.addEventListener("click", () => applyFilter(button.dataset.filter, true));
       });
+
+      const initialSlug = new URLSearchParams(window.location.search).get("category");
+      if (initialSlug) {
+        const initialButton = Array.from(filterButtons).find((btn) => btn.dataset.filter !== "all" && slugOf(btn.dataset.filter) === initialSlug);
+        if (initialButton) applyFilter(initialButton.dataset.filter, false);
+      }
 
       const lightbox = document.getElementById("lightbox");
       const lightboxImage = lightbox.querySelector("img");
       const lightboxClose = lightbox.querySelector(".lightbox-close");
+      const lightboxPrev = lightbox.querySelector(".lightbox-prev");
+      const lightboxNext = lightbox.querySelector(".lightbox-next");
       const lightboxTitle = lightbox.querySelector(".lightbox-caption strong");
       const lightboxCategory = lightbox.querySelector(".lightbox-caption span");
       const lightboxNote = lightbox.querySelector(".lightbox-note");
-      const imageButtons = document.querySelectorAll(".image-button");
+      const lightboxCounter = lightbox.querySelector(".lightbox-counter");
+      const inertTargets = Array.from(document.querySelectorAll("body > header, body > section, body > main, body > footer, body > .cookie-banner, body > .skip-link"));
 
       let lastFocused = null;
-      const focusableIn = () => Array.from(lightbox.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])"));
+      let sequence = [];
+      let currentIndex = -1;
+      const focusableIn = () => Array.from(lightbox.querySelectorAll("button:not([hidden]), [href], [tabindex]:not([tabindex='-1'])"));
+      const pad = (n) => String(n).padStart(2, "0");
 
-      const openLightbox = (button) => {
+      // The sequence follows the ranking (allWorks keeps DOM rank order) and respects the active filter.
+      const showWork = (index) => {
+        const work = sequence[index];
+        const button = work.querySelector(".image-button");
+        currentIndex = index;
         lastFocused = button;
         lightboxImage.src = button.dataset.full || "";
         lightboxImage.alt = button.querySelector("img")?.alt || "";
         lightboxTitle.textContent = button.dataset.title || "";
         lightboxCategory.textContent = button.dataset.categoryLabel || "";
         lightboxNote.textContent = button.dataset.note || "";
+        lightboxCounter.textContent = pad(index + 1) + " / " + pad(sequence.length);
+        lightboxPrev.hidden = lightboxNext.hidden = sequence.length < 2;
+
+        [index + 1, index - 1].forEach((i) => {
+          const neighbour = sequence[(i + sequence.length) % sequence.length];
+          const neighbourButton = neighbour && neighbour.querySelector(".image-button");
+          if (neighbourButton && neighbour !== work) new Image().src = neighbourButton.dataset.full;
+        });
+      };
+
+      const openLightbox = (button) => {
+        sequence = allWorks.filter((work) => !work.classList.contains("is-hidden"));
+        const start = sequence.indexOf(button.closest(".work"));
+        showWork(start < 0 ? 0 : start);
         lightbox.classList.add("open");
         lightbox.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
+        inertTargets.forEach((el) => { el.inert = true; });
         lightboxClose.focus();
       };
 
@@ -1864,18 +1750,29 @@
         lightboxTitle.textContent = "";
         lightboxCategory.textContent = "";
         lightboxNote.textContent = "";
+        lightboxCounter.textContent = "";
         document.body.classList.remove("modal-open");
+        inertTargets.forEach((el) => { el.inert = false; });
+        sequence = [];
+        currentIndex = -1;
         if (lastFocused) {
           lastFocused.focus();
           lastFocused = null;
         }
       };
 
-      imageButtons.forEach((button) => {
+      const stepLightbox = (step) => {
+        if (sequence.length < 2) return;
+        showWork((currentIndex + step + sequence.length) % sequence.length);
+      };
+
+      document.querySelectorAll(".image-button").forEach((button) => {
         button.addEventListener("click", () => openLightbox(button));
       });
 
       lightboxClose.addEventListener("click", closeLightbox);
+      lightboxPrev.addEventListener("click", () => stepLightbox(-1));
+      lightboxNext.addEventListener("click", () => stepLightbox(1));
 
       lightbox.addEventListener("click", (event) => {
         if (event.target === lightbox) {
@@ -1883,10 +1780,32 @@
         }
       });
 
+      let touchStartX = 0;
+      let touchStartY = 0;
+      lightbox.addEventListener("touchstart", (event) => {
+        const touch = event.changedTouches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+      }, { passive: true });
+      lightbox.addEventListener("touchend", (event) => {
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
       document.addEventListener("keydown", (event) => {
         if (!lightbox.classList.contains("open")) return;
         if (event.key === "Escape") {
           closeLightbox();
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          stepLightbox(1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          stepLightbox(-1);
         } else if (event.key === "Tab") {
           const items = focusableIn();
           if (!items.length) return;
