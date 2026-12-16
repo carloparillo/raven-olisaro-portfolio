@@ -1056,6 +1056,39 @@
     .lightbox-prev { left: 18px; }
     .lightbox-next { right: 18px; }
 
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0 14px;
+      font-size: 14px;
+    }
+
+    .price-table th,
+    .price-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 400;
+    }
+
+    .price-table thead th {
+      color: var(--dim);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .price-table small {
+      display: block;
+      margin-top: 2px;
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 12px;
+    }
+
+    .price-table tbody th { color: var(--muted); }
+    .price-table td { color: var(--text); }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1084,6 +1117,7 @@
     }
 
     .lightbox-print { margin-top: 12px; }
+    .button-link[hidden] { display: none; }
 
     .lightbox-counter {
       margin-top: 10px;
@@ -1401,9 +1435,17 @@
         <div class="trace-form-copy">
           <div class="eyebrow">Prints &amp; licensing</div>
           <h2>Take a work home.</h2>
-          <p>Signed, limited editions on archival paper. Tell me the work and the size; I reply by email with price and delivery.</p>
-          <!-- TODO: add sizes, editions and prices here once decided -->
-          <p class="form-note">Licensing or collaborations? Use the same form.</p>
+          <p>Giclée prints on archival cotton paper, signed and numbered, with certificate. Unframed. Shipping is quoted separately.</p>
+          <table class="price-table">
+            <thead>
+              <tr><th></th><th>20×30 cm<small>edition of 30</small></th><th>40×60 cm<small>edition of 15</small></th><th>60×90 cm<small>edition of 5</small></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Signature works</th><td>€120</td><td>€320</td><td>€750</td></tr>
+              <tr><th scope="row">Selected works</th><td>€90</td><td>€240</td><td>on request</td></tr>
+            </tbody>
+          </table>
+          <p class="form-note">Signature works: Oval Stair, Crescent Hour, Frame in the Fog, Blue Fog, Stepping Stones, Threshold, Stone Frame. Works with a different ratio are printed at the closest equivalent size. Tell me the work and the size; I reply by email with delivery and payment details. Licensing or collaborations? Use the same form.</p>
         </div>
         <form class="trace-form" action="https://formspree.io/f/xkoeezdv" method="POST">
           <label>
@@ -1420,8 +1462,18 @@
             <datalist id="work-titles"></datalist>
           </label>
           <label>
+            Size
+            <select name="size">
+              <option value="">Not sure yet</option>
+              <option value="20x30 cm">20×30 cm</option>
+              <option value="40x60 cm">40×60 cm</option>
+              <option value="60x90 cm">60×90 cm</option>
+              <option value="Licensing">Licensing (no print)</option>
+            </select>
+          </label>
+          <label>
             Message
-            <textarea name="message" placeholder="Size, questions, or licensing details..." required></textarea>
+            <textarea name="message" placeholder="Questions, shipping country, or licensing details..." required></textarea>
           </label>
           <input class="honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
           <input type="hidden" name="_subject" value="Prints &amp; licensing enquiry - The Trace Archive">
@@ -1740,6 +1792,7 @@
         lightboxCategory.textContent = button.dataset.categoryLabel || "";
         lightboxNote.textContent = button.dataset.note || "";
         lightboxCounter.textContent = pad(index + 1) + " / " + pad(sequence.length);
+        lightbox.querySelector(".lightbox-print").hidden = !printable.has(button.dataset.title || "");
         lightboxPrev.hidden = lightboxNext.hidden = sequence.length < 2;
 
         [index + 1, index - 1].forEach((i) => {
@@ -1791,13 +1844,19 @@
       lightboxClose.addEventListener("click", closeLightbox);
 
       // "Request a print": close the preview, prefill the work title and jump to the prints form.
+      // Works offered as prints (others stay in the archive only).
+      const printable = new Set([
+        "Oval Stair", "Crescent Hour", "Frame in the Fog", "Blue Fog", "Stepping Stones", "Threshold", "Stone Frame",
+        "Two Lakes", "Green Silence", "Road to the Light", "Arc Light", "Wet Square", "Urban Void", "Closed Line",
+        "Tower Through the Alley", "Salar", "Violet Wall", "Glass Threshold"
+      ]);
       const printWorkInput = document.getElementById("print-work");
       const workTitles = document.getElementById("work-titles");
       if (workTitles) {
         allWorks.forEach((work) => {
           const option = document.createElement("option");
           option.value = work.querySelector(".image-button").dataset.title || "";
-          workTitles.appendChild(option);
+          if (printable.has(option.value)) workTitles.appendChild(option);
         });
       }
       lightbox.querySelector(".lightbox-print").addEventListener("click", (event) => {
