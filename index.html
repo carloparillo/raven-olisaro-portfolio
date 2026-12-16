@@ -1134,6 +1134,114 @@
       .lightbox-caption { padding-bottom: 54px; }
     }
 
+
+    /* ---- Redesign: image-first, quiet interface ---- */
+    :root { --max: 1560px; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+
+    .site-header {
+      background: linear-gradient(to bottom, rgba(16,16,15,.85), rgba(16,16,15,0));
+      backdrop-filter: none;
+    }
+    .nav { gap: 28px; font-size: 11px; }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 82vh;
+      max-width: none;
+      margin: 0;
+      padding: 140px clamp(18px, 5vw, 76px) 72px;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(216,179,95,.07), rgba(16,16,15,0) 70%);
+    }
+    .hero-copy { padding: 0; max-width: 1100px; }
+    .hero .eyebrow { margin-bottom: 30px; color: var(--dim); }
+    h1 {
+      max-width: none;
+      font-size: clamp(48px, 8.4vw, 124px);
+      font-weight: 300;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    .hero-intro {
+      margin: 30px auto 0;
+      max-width: 560px;
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--muted);
+      font-size: clamp(18px, 1.8vw, 24px);
+    }
+    .hero-actions { justify-content: center; margin-top: 40px; }
+
+    main { border-top: 0; }
+    #archive { padding-top: 0; max-width: none; padding-left: clamp(10px, 1.6vw, 24px); padding-right: clamp(10px, 1.6vw, 24px); }
+    #archive .section-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .archive-meta { display: block; max-width: var(--max); margin: 0 auto 6px; text-align: center; }
+    .filters {
+      justify-content: center;
+      gap: 6px 26px;
+      max-width: var(--max);
+      margin: 0 auto 10px;
+    }
+    .filters button {
+      border: 0;
+      border-bottom: 1px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      padding: 8px 0;
+    }
+    .filters button:hover,
+    .filters button:focus-visible,
+    .filters button.active { background: transparent; border-bottom-color: var(--accent); color: var(--text); }
+    .filter-description { text-align: center; margin: 0 auto 8px; min-height: 0; font-size: 12px; letter-spacing: .08em; color: var(--dim); }
+
+    .gallery { max-width: var(--max); margin: 0 auto; column-gap: clamp(8px, 1.1vw, 16px); padding-top: 14px; }
+    .gallery.is-masonry { gap: clamp(8px, 1.1vw, 16px); }
+    .work {
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      margin-bottom: clamp(8px, 1.1vw, 16px);
+    }
+    .work:hover { transform: none; border-color: transparent; }
+    .work .image-button img { filter: none; transition: opacity .35s ease, transform .6s ease; }
+    .work:hover .image-button img { filter: none; transform: scale(1.015); }
+    .work .image-button { overflow: hidden; }
+
+    figcaption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 46px 18px 16px;
+      border: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,0));
+      opacity: 0;
+      transition: opacity .3s ease;
+      pointer-events: none;
+    }
+    .work:hover figcaption,
+    .work:focus-within figcaption { opacity: 1; }
+    figcaption span { color: var(--muted); }
+    figcaption em { display: none; }
+    @media (hover: none) { figcaption { display: none; } }
+
+    #about { max-width: 900px; }
+    .about { display: block; text-align: center; }
+    .about-title, .about-text { border-top: 0; padding-top: 0; }
+    .about-title { margin-bottom: 34px; }
+    .epigraph {
+      margin: 0 0 34px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(22px, 3vw, 36px);
+      line-height: 1.3;
+      color: var(--accent);
+    }
+    .about-text p { font-size: clamp(18px, 2vw, 24px); line-height: 1.5; letter-spacing: -.02em; }
+    .contact-details { margin-left: auto; margin-right: auto; }
+
+    .trace-form-copy h2 { font-weight: 400; letter-spacing: -.04em; }
   </style>
 </head>
 <body>
@@ -1144,7 +1252,6 @@
     </a>
     <nav class="nav" aria-label="Primary navigation">
       <a href="#archive">Archive</a>
-      <a href="#grammar">Grammar</a>
       <a href="#prints">Prints</a>
       <a href="#about">About</a>
       <a href="#leave-a-trace">Leave a trace</a>
@@ -1153,16 +1260,13 @@
 
   <section class="hero" id="top">
     <div class="hero-copy">
-      <div class="eyebrow">The Trace Archive · Photographic project · Raven Olisaro</div>
+      <div class="eyebrow">Photographic archive · Raven Olisaro</div>
       <h1>Places that remember.</h1>
-      <p class="hero-intro">A photographic archive of places that hold a feeling.</p>
+      <p class="hero-intro">Thresholds, gestures and landscapes held by silence.</p>
       <div class="hero-actions">
         <a class="button-link" href="#archive">View the archive</a>
         <a class="button-link" href="#prints">Buy a print</a>
       </div>
-    </div>
-    <div class="hero-image">
-      <img src="assets/images/39-crescent-hour.jpg" alt="Silhouette of a bare tree on a dark ridge under a deep blue sky with a crescent moon and city lights on the horizon" width="1536" height="2048" loading="eager" fetchpriority="high" decoding="async">
     </div>
   </section>
 
@@ -1380,56 +1484,6 @@
       </div>
     </section>
 
-    <section class="section" id="grammar">
-      <div class="section-header">
-        <h2 class="section-label">Project grammar</h2>
-      </div>
-
-      <div class="direction-layout">
-        <div class="direction-copy">
-          <blockquote>Thresholds. Ritual spaces. Human traces. Landscapes as memory.</blockquote>
-        </div>
-        <div class="direction-image">
-          <img src="assets/images/38-arc-light.jpg" alt="Dim brick arcade with repeating arches and warm light falling across the floor" loading="lazy">
-        </div>
-      </div>
-
-      <div class="sequence-grid">
-        <article class="sequence-card">
-          <img src="assets/images/01-threshold-green-thumb.jpg" alt="Stone archway and iron railing opening onto green trees and water" loading="lazy">
-          <div>
-            <span>Thresholds</span>
-            <h3>Places at the edge</h3>
-            <p>Doors, arches, coastlines and windows return as visual passages between inside and outside, memory and presence.</p>
-          </div>
-        </article>
-        <article class="sequence-card">
-          <img src="assets/images/28-hands-at-work-thumb.jpg" alt="Craftsman shaping clay in a dim interior" loading="lazy">
-          <div>
-            <span>Human traces</span>
-            <h3>Gesture over portrait</h3>
-            <p>People appear through work, waiting, ritual and distance. The project seeks human residue more than direct performance.</p>
-          </div>
-        </article>
-        <article class="sequence-card">
-          <img src="assets/images/23-urban-void-thumb.jpg" alt="Dark urban architectural passage with tall buildings and a narrow bright sky opening" loading="lazy">
-          <div>
-            <span>Urban voids</span>
-            <h3>Architecture as afterimage</h3>
-            <p>Walls, facades and voids become emotional structures. Urban space is read through silence, wear and interruption.</p>
-          </div>
-        </article>
-        <article class="sequence-card">
-          <img src="assets/images/13-blue-fog-thumb.jpg" alt="Moody village on a cliff with blue storm clouds and fog" loading="lazy">
-          <div>
-            <span>Atmospheres</span>
-            <h3>Landscape as memory</h3>
-            <p>Fog, dusk, altitude and weather create the project’s emotional horizon, turning geography into mood and recall.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section class="section trace-form-section" id="prints">
       <div class="trace-form-wrap">
         <div class="trace-form-copy">
@@ -1490,6 +1544,7 @@
           <h2 class="section-label">About the archive</h2>
         </div>
         <div class="about-text">
+          <blockquote class="epigraph">Thresholds. Ritual spaces. Human traces. Landscapes as memory.</blockquote>
           <p>The Trace Archive is a personal project by Raven Olisaro: places, gestures and landscapes from Europe, South America and Asia, chosen for atmosphere rather than location.</p>
           <div class="contact-details">
             Prints, licensing or collaborations: <a href="#prints">get in touch</a>.<br>
@@ -1686,7 +1741,7 @@
           let target = 0;
           for (let i = 1; i < n; i++) if (heights[i] < heights[target]) target = i;
           cols[target].appendChild(work);
-          heights[target] += colWidth * ratio + 110;
+          heights[target] += colWidth * ratio + 14;
         });
         gallery.replaceChildren(...cols);
         gallery.classList.add("is-masonry");
