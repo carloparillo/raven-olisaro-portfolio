@@ -751,7 +751,7 @@
 
     .lightbox-image-wrap {
       max-width: 95vw;
-      max-height: 76vh;
+      max-height: 70vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1056,6 +1056,35 @@
     .lightbox-prev { left: 18px; }
     .lightbox-next { right: 18px; }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button-link {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.36);
+      color: var(--text);
+      padding: 12px 18px;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .button-link:hover,
+    .button-link:focus-visible {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      outline: none;
+    }
+
+    .lightbox-print { margin-top: 12px; }
+
     .lightbox-counter {
       margin-top: 10px;
       color: var(--dim);
@@ -1082,8 +1111,8 @@
     <nav class="nav" aria-label="Primary navigation">
       <a href="#archive">Archive</a>
       <a href="#grammar">Grammar</a>
-      <a href="#about">About</a>
       <a href="#prints">Prints</a>
+      <a href="#about">About</a>
       <a href="#leave-a-trace">Leave a trace</a>
     </nav>
   </header>
@@ -1092,16 +1121,10 @@
     <div class="hero-copy">
       <div class="eyebrow">The Trace Archive · Photographic project · Raven Olisaro</div>
       <h1>Places that remember.</h1>
-      <p class="hero-intro">The Trace Archive is an evolving spatial photographic project by Raven Olisaro. It gathers thresholds, ritual spaces, human traces, urban voids and atmospheric landscapes — selected for silence, distance and emotional residue rather than chronology.</p>
-      <div class="hero-notes" aria-label="Project notes">
-        <div class="hero-note">
-          <span>Curatorial axis</span>
-          <p>Atmosphere comes before event. Each image enters the archive only when place and feeling align.</p>
-        </div>
-        <div class="hero-note">
-          <span>Visual language</span>
-          <p>Thresholds, gestures, surfaces and quiet landscapes build a coherent grammar across the sequence.</p>
-        </div>
+      <p class="hero-intro">A photographic archive of places that hold a feeling.</p>
+      <div class="hero-actions">
+        <a class="button-link" href="#archive">View the archive</a>
+        <a class="button-link" href="#prints">Buy a print</a>
       </div>
     </div>
     <div class="hero-image">
@@ -1113,12 +1136,10 @@
     <section class="section" id="archive">
       <div class="section-header">
         <h2 class="section-label">The Trace Archive</h2>
-        <p>An evolving repository of selected photographs: quiet places, suspended figures, ritual spaces, urban fragments and landscapes held in memory.</p>
       </div>
 
       <div class="archive-meta">
-        <div class="archive-note">The sequence is ordered by curatorial strength: dusk, thresholds, colour fields and fog open the wall, human traces and urban silence follow, and the quieter recurrences close it.</div>
-        <div class="archive-count" id="archive-count" aria-live="polite">27 selected works</div>
+        <div class="archive-count" id="archive-count" aria-live="polite">27 works</div>
       </div>
 
       <div class="filters" role="group" aria-label="Archive filters">
@@ -1131,12 +1152,7 @@
       </div>
 
       
-      <div class="spatial-note">
-        <span>Reading the wall</span>
-        <p>Works are ordered by curatorial strength. Select an image to view it larger; arrow keys, the on-screen arrows or a swipe move through the sequence.</p>
-      </div>
-
-      <p class="filter-description" id="filter-description">Twenty-seven works arranged as a controlled visual wall. The sequence opens with dusk and thresholds, moves through colour, fog and figures, and closes on quieter recurrences of place and memory.</p>
+      <p class="filter-description" id="filter-description">Tap an image to enlarge it.</p>
 
       <div class="gallery">
         <figure class="work" data-category="Atmospheres">
@@ -1333,14 +1349,11 @@
     <section class="section" id="grammar">
       <div class="section-header">
         <h2 class="section-label">Project grammar</h2>
-        <p>A stronger project emerges when the archive follows a recognisable grammar: atmosphere, threshold, trace, ritual and silence.</p>
       </div>
 
       <div class="direction-layout">
         <div class="direction-copy">
           <blockquote>Thresholds. Ritual spaces. Human traces. Landscapes as memory.</blockquote>
-          <p>The Trace Archive is not conceived as a generic portfolio. It is a photographic project with a stable grammar: places that seem to retain memory, figures seen through distance, gestures shaped by repetition and surfaces that hold a quiet charge.</p>
-          <p>The archive remains open, but the selection is strict. Images stay only when they contribute to this visual language and reinforce the emotional continuity of the sequence; works that fall below that line are removed.</p>
         </div>
         <div class="direction-image">
           <img src="assets/images/38-arc-light.jpg" alt="Dim brick arcade with repeating arches and warm light falling across the floor" loading="lazy">
@@ -1383,29 +1396,14 @@
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="about">
-        <div class="about-title">
-          <h2 class="section-label">About the archive</h2>
-        </div>
-        <div class="about-text">
-          <p>The Trace Archive is a personal photographic project by Raven Olisaro.</p>
-          <p>It focuses on places that seem to retain memory: thresholds, ritual spaces, human gestures, quiet landscapes and urban fragments. The images are selected for atmosphere, silence and emotional residue rather than documentation.</p>
-          <p class="about-small">The archive moves across Europe, South America and Asia, but geography remains secondary to tone. What matters is the persistence of a feeling: a place remembered before it is fully explained.</p>
-          <div class="contact-details">
-            For prints, licensing, collaborations or archive selections, use the <a href="#prints">enquiry form</a>.<br>
-            Instagram: <a href="https://www.instagram.com/ravenolisaro/" target="_blank" rel="noopener">@ravenolisaro</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section trace-form-section" id="prints">
       <div class="trace-form-wrap">
         <div class="trace-form-copy">
           <div class="eyebrow">Prints &amp; licensing</div>
-          <h2>Selected works are available as prints and for licensed use.</h2>
-          <p>Prints are produced in limited, signed editions on archival paper. Editorial, commercial and exhibition licensing is handled case by case. Tell us the image, the intended use and the format; a reply follows by email.</p>
+          <h2>Take a work home.</h2>
+          <p>Signed, limited editions on archival paper. Tell me the work and the size; I reply by email with price and delivery.</p>
+          <!-- TODO: add sizes, editions and prices here once decided -->
+          <p class="form-note">Licensing or collaborations? Use the same form.</p>
         </div>
         <form class="trace-form" action="https://formspree.io/f/xkoeezdv" method="POST">
           <label>
@@ -1417,8 +1415,13 @@
             <input type="email" name="email" autocomplete="email" placeholder="your@email.com" required>
           </label>
           <label>
-            Enquiry
-            <textarea name="message" placeholder="Image title or number, print or licence, intended use, size or format..." required></textarea>
+            Work
+            <input type="text" name="work" id="print-work" list="work-titles" placeholder="e.g. Crescent Hour">
+            <datalist id="work-titles"></datalist>
+          </label>
+          <label>
+            Message
+            <textarea name="message" placeholder="Size, questions, or licensing details..." required></textarea>
           </label>
           <input class="honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
           <input type="hidden" name="_subject" value="Prints &amp; licensing enquiry - The Trace Archive">
@@ -1429,12 +1432,26 @@
       </div>
     </section>
 
+    <section class="section" id="about">
+      <div class="about">
+        <div class="about-title">
+          <h2 class="section-label">About the archive</h2>
+        </div>
+        <div class="about-text">
+          <p>The Trace Archive is a personal project by Raven Olisaro: places, gestures and landscapes from Europe, South America and Asia, chosen for atmosphere rather than location.</p>
+          <div class="contact-details">
+            Prints, licensing or collaborations: <a href="#prints">get in touch</a>.<br>
+            Instagram: <a href="https://www.instagram.com/ravenolisaro/" target="_blank" rel="noopener">@ravenolisaro</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section trace-form-section" id="leave-a-trace">
       <div class="trace-form-wrap">
         <div class="trace-form-copy">
           <div class="eyebrow">Leave a trace</div>
-          <h2>If one image stayed with you, leave a short trace.</h2>
-          <p>This space is for a brief response, a note, an impression or a message about the archive. The form is intentionally simple and stays within the language of the project.</p>
+          <h2>Did an image stay with you? Leave a trace.</h2>
         </div>
         <form class="trace-form" action="https://formspree.io/f/xkoeezdv" method="POST">
           <label>
@@ -1489,6 +1506,7 @@
         <span></span>
         <div class="lightbox-note"></div>
         <div class="lightbox-counter" aria-live="polite"></div>
+        <a class="button-link lightbox-print" href="#prints">Request a print</a>
       </div>
     </div>
   </div>
@@ -1629,7 +1647,7 @@
       });
 
       const filterDescriptions = {
-        all: "Twenty-seven works arranged as a controlled visual wall. The sequence opens with dusk and thresholds, moves through colour, fog and figures, and closes on quieter recurrences of place and memory.",
+        all: "Tap an image to enlarge it.",
         "Places": "Places held by silence or memory: thresholds, still water, clearings, alleys and mountain roads that seem to retain time.",
         "Human Traces": "Figures, gestures and presences observed with distance. These images focus on residue, posture, labour, shadow, staged figures and quiet encounter rather than spectacle.",
         "Ritual Spaces": "Spaces shaped by repetition and inherited gesture: arcades, stepping paths, stairwells and quiet passages that suggest ceremony without showing it.",
@@ -1771,6 +1789,25 @@
       });
 
       lightboxClose.addEventListener("click", closeLightbox);
+
+      // "Request a print": close the preview, prefill the work title and jump to the prints form.
+      const printWorkInput = document.getElementById("print-work");
+      const workTitles = document.getElementById("work-titles");
+      if (workTitles) {
+        allWorks.forEach((work) => {
+          const option = document.createElement("option");
+          option.value = work.querySelector(".image-button").dataset.title || "";
+          workTitles.appendChild(option);
+        });
+      }
+      lightbox.querySelector(".lightbox-print").addEventListener("click", (event) => {
+        event.preventDefault();
+        const title = lightboxTitle.textContent;
+        closeLightbox();
+        if (printWorkInput) printWorkInput.value = title;
+        document.getElementById("prints").scrollIntoView({ behavior: "smooth" });
+        if (printWorkInput) printWorkInput.focus({ preventScroll: true });
+      });
       lightboxPrev.addEventListener("click", () => stepLightbox(-1));
       lightboxNext.addEventListener("click", () => stepLightbox(1));
 
