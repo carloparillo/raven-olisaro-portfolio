@@ -2,6 +2,33 @@
 (function () {
   "use strict";
   var IT = {
+  "Last Blue": "L'ultimo blu",
+  "Where the Green Begins": "Dove inizia il verde",
+  "Patient Light": "Luce paziente",
+  "Small Witness": "Piccolo testimone",
+  "Two Mirrors, One Road": "Due specchi, una strada",
+  "Violet, Orange, One Red Lamp": "Viola, arancio, una lampada rossa",
+  "The Peak Holds Its Breath": "La vetta trattiene il respiro",
+  "Forbidden Light": "Luce vietata",
+  "A Slit of Sky": "Una fessura di cielo",
+  "Shadow at the Glass": "Ombra al vetro",
+  "The Paper and the Sun": "Il giornale e il sole",
+  "Sun at the End of the Road": "Il sole in fondo alla strada",
+  "Lamps Standing in Water": "Lampioni nell'acqua",
+  "The Valley Behind Them": "La valle alle spalle",
+  "After the Rain, Nobody": "Dopo la pioggia, nessuno",
+  "The Eye of the Stair": "L'occhio della scala",
+  "Tower in the Gap": "La torre nello spiraglio",
+  "A Path That Fades": "Un sentiero che svanisce",
+  "Hands": "Mani",
+  "Dry Dive": "Immersione a secco",
+  "A Pocket of Light": "Una tasca di luce",
+  "Village at the Edge of Storm": "Il villaggio ai margini della tempesta",
+  "Committee of Three": "Comitato di tre",
+  "Pawn": "Pedone",
+  "Salt": "Sale",
+  "The Wolf in the Window": "Il lupo in vetrina",
+  "The Fenced Man": "L'uomo recintato",
   "Skip to the archive": "Vai all'archivio",
   "Archive": "Archivio",
   "Project": "Progetto",
@@ -49,7 +76,7 @@
   "Signature works": "Opere di punta",
   "Selected works": "Opere selezionate",
   "on request": "su richiesta",
-  "Signature works: Oval Stair, Crescent Hour, Frame in the Fog, Blue Fog, Stepping Stones, Threshold, Stone Frame. Works with a different ratio are printed at the closest equivalent size. Tell me the work and the size; I reply by email with delivery and payment details. Editorial, commercial and exhibition licensing is handled case by case: use the same form.": "Opere di punta: Oval Stair, Crescent Hour, Frame in the Fog, Blue Fog, Stepping Stones, Threshold, Stone Frame. Le opere con proporzioni diverse sono stampate nel formato equivalente più vicino. Indicami l'opera e il formato: rispondo via email con consegna e dettagli di pagamento. Le licenze editoriali, commerciali e per mostre si valutano caso per caso: usa lo stesso modulo.",
+  "Signature works: The Eye of the Stair, Last Blue, The Peak Holds Its Breath, Village at the Edge of Storm, A Path That Fades, Where the Green Begins, The Valley Behind Them. Works with a different ratio are printed at the closest equivalent size. Tell me the work and the size; I reply by email with delivery and payment details. Editorial, commercial and exhibition licensing is handled case by case: use the same form.": "Opere di punta: L'occhio della scala, L'ultimo blu, La vetta trattiene il respiro, Il villaggio ai margini della tempesta, Un sentiero che svanisce, Dove inizia il verde, La valle alle spalle. Le opere con proporzioni diverse sono stampate nel formato equivalente più vicino. Indicami l'opera e il formato: rispondo via email con consegna e dettagli di pagamento. Le licenze editoriali, commerciali e per mostre si valutano caso per caso: usa lo stesso modulo.",
   "Name": "Nome",
   "Work": "Opera",
   "Size": "Formato",
@@ -87,7 +114,7 @@
   "Next work": "Opera successiva",
   "Your name": "Il tuo nome",
   "your@email.com": "la-tua@email.it",
-  "e.g. Crescent Hour": "es. Crescent Hour",
+  "e.g. Last Blue": "es. L'ultimo blu",
   "Questions, shipping country, or licensing details...": "Domande, paese di spedizione o dettagli sulla licenza...",
   "A short thought, a reflection, a message...": "Un breve pensiero, una riflessione, un messaggio...",
   "Sending...": "Invio in corso...",
@@ -155,7 +182,7 @@
   var textOrig = new WeakMap();
   var attrOrig = new WeakMap();
   var norm = function (s) { return s.replace(/\s+/g, " ").trim(); };
-  var ATTRS = ["placeholder", "aria-label", "alt", "title", "data-note", "data-category-label"];
+  var ATTRS = ["placeholder", "aria-label", "alt", "title", "data-title", "data-note", "data-category-label"];
 
   var tr = function (s) {
     if (lang !== "it" || !s) return s;
@@ -164,7 +191,7 @@
     if (m) return m[1] + " di " + m[2] + " opere";
     m = /^(\d+) works$/.exec(s);
     if (m) return m[1] + " opere";
-    if (s.indexOf("Open ") === 0) return "Apri " + s.slice(5);
+    if (s.indexOf("Open ") === 0) return "Apri " + (IT[s.slice(5)] || s.slice(5));
     return s;
   };
   window.t = tr;
@@ -189,7 +216,7 @@
       var out = lang === "it" && IT[key] ? orig.replace(/\S[\s\S]*\S|\S/, function () { return IT[key]; }) : orig;
       if (node.nodeValue !== out) node.nodeValue = out;
     }
-    document.querySelectorAll("[placeholder],[aria-label],[alt],[title],[data-note],[data-category-label]").forEach(function (el) {
+    document.querySelectorAll("[placeholder],[aria-label],[alt],[title],[data-title],[data-note],[data-category-label]").forEach(function (el) {
       if (el.closest("[data-i18n-skip]")) return;
       var store = attrOrig.get(el);
       if (!store) { store = {}; attrOrig.set(el, store); }
