@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="alternate" hreflang="en" href="https://ravenolisaro.com/?lang=en">
+  <link rel="alternate" hreflang="it" href="https://ravenolisaro.com/?lang=it">
+  <link rel="alternate" hreflang="x-default" href="https://ravenolisaro.com/">
   <title>Raven Olisaro — The Trace Archive</title>
   <meta name="description" content="The Trace Archive by Raven Olisaro: a photographic project and evolving archive of thresholds, ritual spaces, human traces, urban voids and atmospheric landscapes.">
   <meta name="keywords" content="Raven Olisaro, The Trace Archive, photography project, photographic archive, atmospheric photography, human traces photography, ritual spaces photography, thresholds photography, urban voids, fine art photography">
@@ -1242,6 +1245,71 @@
     .contact-details { margin-left: auto; margin-right: auto; }
 
     .trace-form-copy h2 { font-weight: 400; letter-spacing: -.04em; }
+    #project .section-header p { font-size: clamp(22px, 2.7vw, 36px); line-height: 1.2; letter-spacing: -.035em; }
+    .about-text p { max-width: 820px; margin-left: auto; margin-right: auto; }
+
+    /* ---- Language switch and project text ---- */
+    .site-header { gap: 20px; }
+    .nav { margin-left: auto; }
+    .lang-switch { display: flex; gap: 2px; align-items: center; }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--dim);
+      padding: 6px 7px;
+      font-size: 11px;
+      letter-spacing: .16em;
+      cursor: pointer;
+    }
+    .lang-switch button + button { border-left: 1px solid var(--line-strong); }
+    .lang-switch button[aria-pressed="true"],
+    .lang-switch button:hover,
+    .lang-switch button:focus-visible { color: var(--text); outline: none; }
+    .lang-switch button[aria-pressed="true"] { color: var(--accent); }
+
+    .archive-note {
+      max-width: 760px;
+      margin: 0 auto 26px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .filter-description { max-width: 640px; line-height: 1.6; }
+
+    #project { max-width: 1180px; padding-top: clamp(80px, 10vw, 140px); }
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 44px);
+    }
+    .approach-item { border-top: 1px solid var(--line-strong); padding-top: 18px; }
+    .approach-item span {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .approach-item h3 { margin: 0 0 10px; font-size: 19px; font-weight: 500; letter-spacing: -.03em; }
+    .approach-item p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .approach-close {
+      max-width: 640px;
+      margin: 52px auto 0;
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) { .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) {
+      .site-header { flex-wrap: wrap; }
+      .lang-switch { order: 2; }
+      .approach-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1252,17 +1320,22 @@
     </a>
     <nav class="nav" aria-label="Primary navigation">
       <a href="#archive">Archive</a>
+      <a href="#project">Project</a>
       <a href="#prints">Prints</a>
       <a href="#about">About</a>
       <a href="#leave-a-trace">Leave a trace</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="it" aria-pressed="false">IT</button>
+    </div>
   </header>
 
   <section class="hero" id="top">
     <div class="hero-copy">
       <div class="eyebrow">Photographic archive · Raven Olisaro</div>
       <h1>Places that remember.</h1>
-      <p class="hero-intro">Thresholds, gestures and landscapes held by silence.</p>
+      <p class="hero-intro">The Trace Archive is an evolving photographic project by Raven Olisaro. It gathers thresholds, ritual spaces, human traces, urban voids and atmospheric landscapes, selected for silence, distance and emotional residue rather than chronology.</p>
       <div class="hero-actions">
         <a class="button-link" href="#archive">View the archive</a>
         <a class="button-link" href="#prints">Buy a print</a>
@@ -1276,8 +1349,10 @@
         <h2 class="section-label">The Trace Archive</h2>
       </div>
 
+      <p class="archive-note">An evolving selection of photographs, ordered by curatorial strength: dusk, thresholds, colour and fog open the wall, human traces and urban silence follow, and quieter recurrences of place and memory close it.</p>
+
       <div class="archive-meta">
-        <div class="archive-count" id="archive-count" aria-live="polite">27 works</div>
+        <div class="archive-count" id="archive-count" aria-live="polite" data-i18n-skip>27 works</div>
       </div>
 
       <div class="filters" role="group" aria-label="Archive filters">
@@ -1290,7 +1365,7 @@
       </div>
 
       
-      <p class="filter-description" id="filter-description">Tap an image to enlarge it.</p>
+      <p class="filter-description" id="filter-description" data-i18n-skip>Select an image to view it larger. Arrow keys, the on-screen arrows or a swipe move through the sequence.</p>
 
       <div class="gallery">
         <figure class="work" data-category="Atmospheres">
@@ -1484,6 +1559,36 @@
       </div>
     </section>
 
+    <section class="section" id="project">
+      <div class="section-header">
+        <h2 class="section-label">Project grammar</h2>
+        <p>A photographic project with a stable grammar: places that seem to retain memory, figures seen through distance, gestures shaped by repetition and surfaces that hold a quiet charge.</p>
+      </div>
+      <div class="approach-grid">
+        <article class="approach-item">
+          <span>Thresholds</span>
+          <h3>Places at the edge</h3>
+          <p>Doors, arches, coastlines and windows return as passages between inside and outside, memory and presence.</p>
+        </article>
+        <article class="approach-item">
+          <span>Human traces</span>
+          <h3>Gesture over portrait</h3>
+          <p>People appear through work, waiting, ritual and distance. The project seeks human residue more than direct performance.</p>
+        </article>
+        <article class="approach-item">
+          <span>Urban voids</span>
+          <h3>Architecture as afterimage</h3>
+          <p>Walls, facades and voids become emotional structures, read through silence, wear and interruption.</p>
+        </article>
+        <article class="approach-item">
+          <span>Atmospheres</span>
+          <h3>Landscape as memory</h3>
+          <p>Fog, dusk, altitude and weather turn geography into mood and recall.</p>
+        </article>
+      </div>
+      <p class="approach-close">The archive remains open, but the selection is strict: images stay only when they reinforce the emotional continuity of the sequence.</p>
+    </section>
+
     <section class="section trace-form-section" id="prints">
       <div class="trace-form-wrap">
         <div class="trace-form-copy">
@@ -1499,7 +1604,7 @@
               <tr><th scope="row">Selected works</th><td>€90</td><td>€240</td><td>on request</td></tr>
             </tbody>
           </table>
-          <p class="form-note">Signature works: Oval Stair, Crescent Hour, Frame in the Fog, Blue Fog, Stepping Stones, Threshold, Stone Frame. Works with a different ratio are printed at the closest equivalent size. Tell me the work and the size; I reply by email with delivery and payment details. Licensing or collaborations? Use the same form.</p>
+          <p class="form-note">Signature works: Oval Stair, Crescent Hour, Frame in the Fog, Blue Fog, Stepping Stones, Threshold, Stone Frame. Works with a different ratio are printed at the closest equivalent size. Tell me the work and the size; I reply by email with delivery and payment details. Editorial, commercial and exhibition licensing is handled case by case: use the same form.</p>
         </div>
         <form class="trace-form" action="https://formspree.io/f/xkoeezdv" method="POST">
           <label>
@@ -1533,7 +1638,7 @@
           <input type="hidden" name="_subject" value="Prints &amp; licensing enquiry - The Trace Archive">
           <p class="form-note">Your details are sent through Formspree and used only to reply to your message.</p>
           <button type="submit">Send enquiry</button>
-          <p class="form-status" aria-live="polite"></p>
+          <p class="form-status" aria-live="polite" data-i18n-skip></p>
         </form>
       </div>
     </section>
@@ -1545,9 +1650,10 @@
         </div>
         <div class="about-text">
           <blockquote class="epigraph">Thresholds. Ritual spaces. Human traces. Landscapes as memory.</blockquote>
-          <p>The Trace Archive is a personal project by Raven Olisaro: places, gestures and landscapes from Europe, South America and Asia, chosen for atmosphere rather than location.</p>
+          <p>The Trace Archive is a personal photographic project by Raven Olisaro. It focuses on places that seem to retain memory: thresholds, ritual spaces, human gestures, quiet landscapes and urban fragments, selected for atmosphere, silence and emotional residue rather than documentation.</p>
+          <p class="about-small">The archive moves across Europe, South America and Asia, but geography remains secondary to tone. What matters is the persistence of a feeling: a place remembered before it is fully explained.</p>
           <div class="contact-details">
-            Prints, licensing or collaborations: <a href="#prints">get in touch</a>.<br>
+            For prints, licensing or collaborations, <a href="#prints">get in touch</a>.<br>
             Instagram: <a href="https://www.instagram.com/ravenolisaro/" target="_blank" rel="noopener">@ravenolisaro</a>
           </div>
         </div>
@@ -1559,6 +1665,7 @@
         <div class="trace-form-copy">
           <div class="eyebrow">Leave a trace</div>
           <h2>Did an image stay with you? Leave a trace.</h2>
+          <p>A short response, a note, an impression or a message about the archive.</p>
         </div>
         <form class="trace-form" action="https://formspree.io/f/xkoeezdv" method="POST">
           <label>
@@ -1577,7 +1684,7 @@
           <input type="hidden" name="_subject" value="New trace from The Trace Archive">
           <p class="form-note">Your details are sent through Formspree and used only to reply to your message.</p>
           <button type="submit">Send trace</button>
-          <p class="form-status" aria-live="polite"></p>
+          <p class="form-status" aria-live="polite" data-i18n-skip></p>
         </form>
       </div>
     </section>
@@ -1596,7 +1703,7 @@
 
   <footer class="site-footer">
     <span>© <span id="year"></span> Raven Olisaro</span>
-    <span><button class="cookie-settings" type="button">Cookie settings</button> · <button class="spatial-toggle" type="button" aria-pressed="false">Reduce subtle motion</button></span>
+    <span><button class="cookie-settings" type="button">Cookie settings</button> · <button class="spatial-toggle" type="button" aria-pressed="false" data-i18n-skip>Reduce subtle motion</button></span>
     <span>The Trace Archive</span>
   </footer>
 
@@ -1609,15 +1716,16 @@
         <img src="" alt="">
       </div>
       <div class="lightbox-caption">
-        <strong></strong>
-        <span></span>
-        <div class="lightbox-note"></div>
-        <div class="lightbox-counter" aria-live="polite"></div>
+        <strong data-i18n-skip></strong>
+        <span data-i18n-skip></span>
+        <div class="lightbox-note" data-i18n-skip></div>
+        <div class="lightbox-counter" aria-live="polite" data-i18n-skip></div>
         <a class="button-link lightbox-print" href="#prints">Request a print</a>
       </div>
     </div>
   </div>
 
+    <script src="assets/i18n.js"></script>
     <script>
     document.addEventListener("DOMContentLoaded", () => {
       const GA_MEASUREMENT_ID = "G-D6DJ2FY8TM";
@@ -1695,7 +1803,7 @@
         document.body.classList.toggle("spatial-reduced", isReduced);
         if (spatialToggle) {
           spatialToggle.setAttribute("aria-pressed", String(isReduced));
-          spatialToggle.textContent = isReduced ? "Enable subtle motion" : "Reduce subtle motion";
+          spatialToggle.textContent = t(isReduced ? "Enable subtle motion" : "Reduce subtle motion");
         }
       };
 
@@ -1754,7 +1862,7 @@
       });
 
       const filterDescriptions = {
-        all: "Tap an image to enlarge it.",
+        all: "Select an image to view it larger. Arrow keys, the on-screen arrows or a swipe move through the sequence.",
         "Places": "Places held by silence or memory: thresholds, still water, clearings, alleys and mountain roads that seem to retain time.",
         "Human Traces": "Figures, gestures and presences observed with distance. These images focus on residue, posture, labour, shadow, staged figures and quiet encounter rather than spectacle.",
         "Ritual Spaces": "Spaces shaped by repetition and inherited gesture: arcades, stepping paths, stairwells and quiet passages that suggest ceremony without showing it.",
@@ -1768,6 +1876,7 @@
       const totalWorks = allWorks.length;
       const slugOf = (value) => value.toLowerCase().replace(/\s+/g, "-");
 
+      let currentFilter = "all";
       const applyFilter = (filter, updateUrl) => {
         let visible = 0;
 
@@ -1786,13 +1895,14 @@
         layoutGallery(true);
 
         if (filterDescriptionEl) {
-          filterDescriptionEl.textContent = filterDescriptions[filter] || filterDescriptions.all;
+          currentFilter = filter;
+          filterDescriptionEl.textContent = t(filterDescriptions[filter] || filterDescriptions.all);
         }
 
         if (archiveCountEl) {
           archiveCountEl.textContent = filter === "all"
-            ? totalWorks + " selected works"
-            : visible + " of " + totalWorks + " works";
+            ? t(totalWorks + " works")
+            : t(visible + " of " + totalWorks + " works");
         }
 
         if (updateUrl) {
@@ -1903,7 +2013,8 @@
       const printable = new Set([
         "Oval Stair", "Crescent Hour", "Frame in the Fog", "Blue Fog", "Stepping Stones", "Threshold", "Stone Frame",
         "Two Lakes", "Green Silence", "Road to the Light", "Arc Light", "Wet Square", "Urban Void", "Closed Line",
-        "Tower Through the Alley", "Salar", "Violet Wall", "Glass Threshold"
+        "Tower Through the Alley", "Salar", "Violet Wall", "Glass Threshold",
+        "The Reader", "Hands at Work", "Child at Threshold", "Three Chairs"
       ]);
       const printWorkInput = document.getElementById("print-work");
       const workTitles = document.getElementById("work-titles");
@@ -1983,7 +2094,7 @@
           event.preventDefault();
 
           const data = new FormData(traceForm);
-          status.textContent = "Sending...";
+          status.textContent = t("Sending...");
           status.className = "form-status";
           submitButton.disabled = true;
 
@@ -1998,20 +2109,29 @@
 
             if (response.ok) {
               traceForm.reset();
-              status.textContent = traceForm.closest("#prints") ? "Enquiry sent." : "Trace sent.";
+              status.textContent = t(traceForm.closest("#prints") ? "Enquiry sent." : "Trace sent.");
               status.classList.add("success");
             } else {
-              status.textContent = "The message could not be sent. Please try again.";
+              status.textContent = t("The message could not be sent. Please try again.");
               status.classList.add("error");
             }
           } catch (error) {
-            status.textContent = "The message could not be sent. Please try again.";
+            status.textContent = t("The message could not be sent. Please try again.");
             status.classList.add("error");
           } finally {
             submitButton.disabled = false;
           }
         });
       });
+      // Language selector and automatic language.
+      window.refreshDynamicText = () => {
+        applyFilter(currentFilter, false);
+        setSpatialReduced(document.body.classList.contains("spatial-reduced"));
+      };
+      document.querySelectorAll("[data-lang]").forEach((button) => {
+        button.addEventListener("click", () => setLang(button.dataset.lang, true));
+      });
+      setLang(detectLang(), false);
     });
   </script>
 </body>
